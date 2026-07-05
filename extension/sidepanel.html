@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Summarizer</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span class="logo">
+        <span class="logo-dot"></span>
+        Summarizer
+      </span>
+      <button id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <div id="videoInfo" class="hidden">
+      <div id="videoTitle"></div>
+      <div id="videoMeta"></div>
+    </div>
+
+    <div id="stateIdle" class="state-block">
+      <p class="hint">Open a YouTube video, then click <strong>Summarize</strong> to extract takeaways and section-by-section notes.</p>
+      <button id="summarizeBtn" class="btn-primary btn-large">Summarize video</button>
+    </div>
+
+    <div id="stateLoading" class="state-block hidden">
+      <div class="spinner"></div>
+      <div id="loadingMsg">Fetching transcript…</div>
+    </div>
+
+    <div id="stateResult" class="state-block hidden">
+      <div class="tabs">
+        <button class="tab active" data-tab="takeaways">Takeaways</button>
+        <button class="tab" data-tab="sections">Sections</button>
+      </div>
+      <div id="tabTakeaways" class="tab-content"></div>
+      <div id="tabSections" class="tab-content hidden"></div>
+      <div id="saveStatus"></div>
+      <div class="actions">
+        <button id="detailBtn" class="btn-secondary">More detail</button>
+        <button id="saveBtn" class="btn-primary">Save to Wiki</button>
+      </div>
+    </div>
+
+    <div id="stateError" class="state-block hidden">
+      <div class="error-icon">⚠</div>
+      <div class="error-card" id="errorMsg"></div>
+      <button id="retryBtn" class="btn-secondary btn-large">Try again</button>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

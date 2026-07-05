@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/
+SESSION_STATE.md
+*.log
+dist/
+build/
